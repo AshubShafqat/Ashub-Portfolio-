@@ -601,6 +601,9 @@ document.addEventListener('DOMContentLoaded', () => {
     
     // Initialize contact form
     window.contactForm = new ContactForm();
+
+    // Initialize spaceship starfield background
+    window.starfield = new StarfieldBackground('starfield-canvas');
     
     // Add fade-in animation to sections
     const sections = document.querySelectorAll('.section');
@@ -617,3 +620,168 @@ document.addEventListener('DOMContentLoaded', () => {
         sectionObserver.observe(section);
     });
 });
+
+
+// Spaceship Starfield Background
+class StarfieldBackground {
+    constructor(canvasId) {
+        this.canvas = document.getElementById(canvasId);
+        if (!this.canvas) return;
+        this.ctx = this.canvas.getContext('2d');
+        this.stars = [];
+        this.streaks = [];
+        this.shootingStar = null;
+        this.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        this.resize();
+        this.initStars();
+        window.addEventListener('resize', () => this.resize());
+        this.drawFrame();
+        if (!this.reducedMotion) {
+            this.animate();
+        }
+    }
+
+    resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        this.width = window.innerWidth;
+        this.height = window.innerHeight;
+        this.canvas.width = Math.floor(this.width * dpr);
+        this.canvas.height = Math.floor(this.height * dpr);
+        this.canvas.style.width = this.width + 'px';
+        this.canvas.style.height = this.height + 'px';
+        this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        this.cx = this.width / 2;
+        this.cy = this.height / 2;
+    }
+
+    initStars() {
+        const count = Math.min(180, Math.floor((this.width * this.height) / 9000));
+        this.stars = Array.from({ length: count }, () => ({
+            x: Math.random() * this.width,
+            y: Math.random() * this.height,
+            r: Math.random() * 1.5 + 0.35,
+            a: Math.random() * 0.65 + 0.25,
+            twinkle: Math.random() * Math.PI * 2,
+            twinkleSpeed: Math.random() * 0.025 + 0.008,
+            hue: Math.random() < 0.22 ? '#818cf8' : (Math.random() < 0.4 ? '#5eead4' : '#e2e8f0')
+        }));
+
+        const streakCount = 42;
+        this.streaks = Array.from({ length: streakCount }, () => this.makeStreak(true));
+    }
+
+    makeStreak(randomDist = false) {
+        const angle = Math.random() * Math.PI * 2;
+        const maxR = Math.hypot(this.width, this.height) * 0.6;
+        const dist = randomDist ? Math.random() * maxR : Math.random() * 60 + 20;
+        return {
+            angle,
+            dist,
+            speed: Math.random() * 0.95 + 0.35,
+            len: Math.random() * 18 + 8,
+            tint: Math.random() < 0.4 ? '94, 234, 212' : '165, 180, 252'
+        };
+    }
+
+    spawnShootingStar() {
+        this.shootingStar = {
+            x: Math.random() * this.width * 0.7,
+            y: Math.random() * this.height * 0.35,
+            vx: Math.random() * 6 + 9,
+            vy: Math.random() * 3 + 3.5,
+            life: 1,
+            decay: 0.018
+        };
+    }
+
+    drawFrame() {
+        const ctx = this.ctx;
+        const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
+        ctx.clearRect(0, 0, this.width, this.height);
+
+        // Twinkling starfield
+        for (const s of this.stars) {
+            s.twinkle += s.twinkleSpeed;
+            const alpha = s.a * (0.65 + 0.35 * Math.sin(s.twinkle));
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+            if (isDark) {
+                ctx.fillStyle = s.hue;
+                ctx.globalAlpha = alpha;
+            } else {
+                ctx.fillStyle = s.hue === '#e2e8f0' ? '#4338ca' : (s.hue === '#818cf8' ? '#4f46e5' : '#0d9488');
+                ctx.globalAlpha = alpha * 0.55;
+            }
+            ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        // Subtle outward warp streaks (starship viewport effect)
+        const maxR = Math.hypot(this.width, this.height) * 0.65;
+        for (let i = 0; i < this.streaks.length; i++) {
+            const st = this.streaks[i];
+            const px = this.cx + Math.cos(st.angle) * st.dist;
+            const py = this.cy + Math.sin(st.angle) * st.dist;
+            const tail = Math.min(st.len, st.dist * 0.14);
+            const tx = this.cx + Math.cos(st.angle) * Math.max(0, st.dist - tail);
+            const ty = this.cy + Math.sin(st.angle) * Math.max(0, st.dist - tail);
+            const fade = Math.min(1, st.dist / 220) * (isDark ? 0.36 : 0.24);
+
+            const grad = ctx.createLinearGradient(tx, ty, px, py);
+            const rgb = isDark ? st.tint : '67, 56, 202';
+            grad.addColorStop(0, `rgba(${rgb}, 0)`);
+            grad.addColorStop(1, `rgba(${rgb}, ${fade})`);
+            ctx.strokeStyle = grad;
+            ctx.lineWidth = isDark ? 1.25 : 1;
+            ctx.beginPath();
+            ctx.moveTo(tx, ty);
+            ctx.lineTo(px, py);
+            ctx.stroke();
+
+            if (!this.reducedMotion) {
+                st.dist += st.speed * (1 + st.dist / 420);
+                if (st.dist > maxR) {
+                    this.streaks[i] = this.makeStreak(false);
+                }
+            }
+        }
+
+        // Occasional shooting star in both themes
+        if (!this.reducedMotion) {
+            if (!this.shootingStar && Math.random() < 0.004) {
+                this.spawnShootingStar();
+            }
+            if (this.shootingStar) {
+                const ss = this.shootingStar;
+                const grad = ctx.createLinearGradient(
+                    ss.x - ss.vx * 8, ss.y - ss.vy * 8, ss.x, ss.y
+                );
+                if (isDark) {
+                    grad.addColorStop(0, 'rgba(94, 234, 212, 0)');
+                    grad.addColorStop(1, `rgba(224, 242, 254, ${ss.life * 0.85})`);
+                } else {
+                    grad.addColorStop(0, 'rgba(79, 70, 229, 0)');
+                    grad.addColorStop(1, `rgba(15, 118, 110, ${ss.life * 0.55})`);
+                }
+                ctx.strokeStyle = grad;
+                ctx.lineWidth = 1.8;
+                ctx.beginPath();
+                ctx.moveTo(ss.x - ss.vx * 8, ss.y - ss.vy * 8);
+                ctx.lineTo(ss.x, ss.y);
+                ctx.stroke();
+
+                ss.x += ss.vx;
+                ss.y += ss.vy;
+                ss.life -= ss.decay;
+                if (ss.life <= 0 || ss.x > this.width + 120 || ss.y > this.height + 120) {
+                    this.shootingStar = null;
+                }
+            }
+        }
+    }
+
+    animate() {
+        this.drawFrame();
+        requestAnimationFrame(() => this.animate());
+    }
+}
