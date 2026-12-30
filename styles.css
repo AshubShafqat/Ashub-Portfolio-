@@ -2550,3 +2550,19 @@ body::before {
 .filter-btn {
     border: 1px solid var(--border-color);
 }
+
+/* Keep all 3 hero CTA buttons cleanly on one balanced row on desktop */
+@media (min-width: 1025px) {
+    .hero-content {
+        grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+    }
+    .hero-buttons {
+        flex-wrap: nowrap;
+        gap: 0.65rem;
+    }
+    .hero-buttons .btn {
+        padding: 0.68rem 1.05rem;
+        font-size: 0.9rem;
+        white-space: nowrap;
+    }
+}
