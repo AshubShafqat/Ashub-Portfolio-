@@ -848,9 +848,9 @@ class StarfieldBackground {
     }
 
     drawRingedPlanet(ctx, isDark) {
-        const px = this.width * 0.90 + Math.sin(this.time * 0.00035) * 10 - this.mouse.x * 14;
-        const py = this.height * 0.15 + Math.cos(this.time * 0.00028) * 7 - this.mouse.y * 10;
-        const pr = Math.max(18, Math.min(30, this.width * 0.024));
+        const px = this.width * (this.width < 640 ? 0.80 : 0.90) + Math.sin(this.time * 0.00035) * 10 - this.mouse.x * 14;
+        const py = this.height * (this.width < 640 ? 0.16 : 0.15) + Math.cos(this.time * 0.00028) * 7 - this.mouse.y * 10;
+        const pr = Math.max(15, Math.min(30, this.width * 0.024));
 
         ctx.save();
         ctx.translate(px, py);
