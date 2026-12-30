@@ -709,8 +709,8 @@ class StarfieldBackground {
                 ctx.fillStyle = s.hue;
                 ctx.globalAlpha = alpha;
             } else {
-                ctx.fillStyle = s.hue === '#e2e8f0' ? '#4f46e5' : '#0f766e';
-                ctx.globalAlpha = alpha * 0.22;
+                ctx.fillStyle = s.hue === '#e2e8f0' ? '#4338ca' : (s.hue === '#818cf8' ? '#4f46e5' : '#0d9488');
+                ctx.globalAlpha = alpha * 0.55;
             }
             ctx.fill();
         }
@@ -725,10 +725,10 @@ class StarfieldBackground {
             const tail = Math.min(st.len, st.dist * 0.14);
             const tx = this.cx + Math.cos(st.angle) * Math.max(0, st.dist - tail);
             const ty = this.cy + Math.sin(st.angle) * Math.max(0, st.dist - tail);
-            const fade = Math.min(1, st.dist / 220) * (isDark ? 0.32 : 0.10);
+            const fade = Math.min(1, st.dist / 220) * (isDark ? 0.36 : 0.24);
 
             const grad = ctx.createLinearGradient(tx, ty, px, py);
-            const rgb = isDark ? st.tint : '79, 70, 229';
+            const rgb = isDark ? st.tint : '67, 56, 202';
             grad.addColorStop(0, `rgba(${rgb}, 0)`);
             grad.addColorStop(1, `rgba(${rgb}, ${fade})`);
             ctx.strokeStyle = grad;
@@ -746,8 +746,8 @@ class StarfieldBackground {
             }
         }
 
-        // Occasional shooting star in dark mode
-        if (isDark && !this.reducedMotion) {
+        // Occasional shooting star in both themes
+        if (!this.reducedMotion) {
             if (!this.shootingStar && Math.random() < 0.004) {
                 this.spawnShootingStar();
             }
@@ -756,8 +756,13 @@ class StarfieldBackground {
                 const grad = ctx.createLinearGradient(
                     ss.x - ss.vx * 8, ss.y - ss.vy * 8, ss.x, ss.y
                 );
-                grad.addColorStop(0, 'rgba(94, 234, 212, 0)');
-                grad.addColorStop(1, `rgba(224, 242, 254, ${ss.life * 0.85})`);
+                if (isDark) {
+                    grad.addColorStop(0, 'rgba(94, 234, 212, 0)');
+                    grad.addColorStop(1, `rgba(224, 242, 254, ${ss.life * 0.85})`);
+                } else {
+                    grad.addColorStop(0, 'rgba(79, 70, 229, 0)');
+                    grad.addColorStop(1, `rgba(15, 118, 110, ${ss.life * 0.55})`);
+                }
                 ctx.strokeStyle = grad;
                 ctx.lineWidth = 1.8;
                 ctx.beginPath();

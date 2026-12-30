@@ -2419,3 +2419,134 @@ body::before {
         radial-gradient(ellipse 60% 50% at 82% 78%, rgba(15, 118, 110, 0.10), transparent 70%),
         linear-gradient(160deg, rgba(224, 242, 254, 0.72) 0%, rgba(255, 255, 255, 0.62) 50%, rgba(240, 253, 250, 0.72) 100%);
 }
+
+
+/* =========================================================
+   Compact Skills Section, Light-Mode Horizon & Readability
+   ========================================================= */
+
+/* Light-mode spaceship horizon arc to match dark mode */
+.hero::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -22rem;
+    transform: translateX(-50%);
+    width: 140%;
+    height: 28rem;
+    border-radius: 50%;
+    border-top: 1px solid rgba(79, 70, 229, 0.25);
+    box-shadow: 0 -20px 70px rgba(79, 70, 229, 0.14), 0 -4px 24px rgba(20, 184, 166, 0.14);
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* Compact, scannable pill-style Skills section (all 53 skills preserved) */
+.skills-filter {
+    gap: 0.5rem;
+    margin-bottom: 1.75rem;
+}
+
+.skills-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6rem;
+    max-width: 62rem;
+    margin: 0 auto;
+}
+
+.skill-card {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    min-height: auto;
+    padding: 0.5rem 0.9rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: var(--shadow-sm);
+}
+
+[data-theme="dark"] .skill-card {
+    background: rgba(15, 23, 42, 0.86);
+}
+
+.skill-card:hover {
+    transform: translateY(-2px);
+}
+
+.skill-icon {
+    font-size: 1rem;
+    line-height: 1;
+    margin-bottom: 0;
+}
+
+.skill-name {
+    font-size: 0.85rem;
+    font-weight: 500;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+/* Global readability & scannability over animated starfield */
+.section-header {
+    margin-bottom: 2.5rem;
+}
+
+.section-description {
+    max-width: 44rem;
+    line-height: 1.65;
+}
+
+.project-description,
+.award-desc,
+.timeline-description,
+.highlight-description,
+.blog-excerpt {
+    line-height: 1.65;
+}
+
+/* Slightly more solid card surfaces so text stays effortless to read */
+.highlight-card,
+.project-card,
+.award-card,
+.cert-card,
+.blog-card,
+.now-card,
+.timeline-content,
+.contact-method,
+.contact-form-container,
+.about-text {
+    background-color: rgba(255, 255, 255, 0.93);
+}
+
+[data-theme="dark"] .highlight-card,
+[data-theme="dark"] .project-card,
+[data-theme="dark"] .award-card,
+[data-theme="dark"] .cert-card,
+[data-theme="dark"] .blog-card,
+[data-theme="dark"] .now-card,
+[data-theme="dark"] .timeline-content,
+[data-theme="dark"] .contact-method,
+[data-theme="dark"] .contact-form-container,
+[data-theme="dark"] .about-text {
+    background-color: rgba(15, 23, 42, 0.86);
+}
+
+@media (max-width: 640px) {
+    .skills-grid {
+        gap: 0.45rem;
+    }
+    .skill-card {
+        padding: 0.45rem 0.75rem;
+    }
+    .skill-name {
+        font-size: 0.8rem;
+        white-space: normal;
+        text-align: center;
+    }
+}
+.filter-btn {
+    border: 1px solid var(--border-color);
+}
