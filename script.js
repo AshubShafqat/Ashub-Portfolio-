@@ -630,11 +630,21 @@ class StarfieldBackground {
         this.ctx = this.canvas.getContext('2d');
         this.stars = [];
         this.streaks = [];
-        this.shootingStar = null;
+        this.nebulae = [];
+        this.shootingStars = [];
+        this.time = 0;
+        this.mouse = { x: 0, y: 0, tx: 0, ty: 0 };
         this.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         this.resize();
-        this.initStars();
-        window.addEventListener('resize', () => this.resize());
+        this.initScene();
+        window.addEventListener('resize', () => {
+            this.resize();
+            this.initScene();
+        });
+        window.addEventListener('pointermove', (e) => {
+            this.mouse.tx = (e.clientX / this.width - 0.5) * 2;
+            this.mouse.ty = (e.clientY / this.height - 0.5) * 2;
+        }, { passive: true });
         this.drawFrame();
         if (!this.reducedMotion) {
             this.animate();
@@ -654,127 +664,257 @@ class StarfieldBackground {
         this.cy = this.height / 2;
     }
 
-    initStars() {
-        const count = Math.min(180, Math.floor((this.width * this.height) / 9000));
-        this.stars = Array.from({ length: count }, () => ({
-            x: Math.random() * this.width,
-            y: Math.random() * this.height,
-            r: Math.random() * 1.5 + 0.35,
-            a: Math.random() * 0.65 + 0.25,
-            twinkle: Math.random() * Math.PI * 2,
-            twinkleSpeed: Math.random() * 0.025 + 0.008,
-            hue: Math.random() < 0.22 ? '#818cf8' : (Math.random() < 0.4 ? '#5eead4' : '#e2e8f0')
-        }));
+    initScene() {
+        // 3 parallax layers of twinkling stars
+        const count = Math.min(280, Math.floor((this.width * this.height) / 5200));
+        this.stars = Array.from({ length: count }, () => {
+            const depth = Math.random(); // 0 = far, 1 = near
+            return {
+                x: Math.random() * this.width,
+                y: Math.random() * this.height,
+                r: 0.4 + depth * 1.9,
+                a: 0.25 + depth * 0.65,
+                depth,
+                driftX: (Math.random() - 0.5) * (0.08 + depth * 0.16),
+                driftY: -(0.04 + depth * 0.14),
+                twinkle: Math.random() * Math.PI * 2,
+                twinkleSpeed: Math.random() * 0.032 + 0.01,
+                hue: Math.random() < 0.25 ? '#a5b4fc' : (Math.random() < 0.5 ? '#5eead4' : '#f1f5f9')
+            };
+        });
 
-        const streakCount = 42;
+        // Drifting cosmic nebula clouds
+        this.nebulae = [
+            { x: 0.18, y: 0.22, r: 0.34, darkRgb: '79, 70, 229',  lightRgb: '99, 102, 241', speed: 0.00035, phase: 0 },
+            { x: 0.82, y: 0.68, r: 0.38, darkRgb: '15, 118, 110', lightRgb: '20, 184, 166', speed: 0.00028, phase: 2.1 },
+            { x: 0.52, y: 0.12, r: 0.28, darkRgb: '14, 165, 233', lightRgb: '56, 189, 248', speed: 0.00042, phase: 4.3 }
+        ];
+
+        // Rich outward warp-speed starlight streams
+        const streakCount = Math.min(85, Math.max(46, Math.floor(this.width / 18)));
         this.streaks = Array.from({ length: streakCount }, () => this.makeStreak(true));
     }
 
     makeStreak(randomDist = false) {
         const angle = Math.random() * Math.PI * 2;
-        const maxR = Math.hypot(this.width, this.height) * 0.6;
-        const dist = randomDist ? Math.random() * maxR : Math.random() * 60 + 20;
+        const maxR = Math.hypot(this.width, this.height) * 0.65;
+        const dist = randomDist ? Math.random() * maxR : Math.random() * 70 + 18;
         return {
             angle,
             dist,
-            speed: Math.random() * 0.95 + 0.35,
-            len: Math.random() * 18 + 8,
-            tint: Math.random() < 0.4 ? '94, 234, 212' : '165, 180, 252'
+            speed: Math.random() * 1.45 + 0.45,
+            len: Math.random() * 34 + 12,
+            width: Math.random() * 1.1 + 0.7,
+            tint: Math.random() < 0.42 ? '94, 234, 212' : (Math.random() < 0.78 ? '165, 180, 252' : '224, 242, 254')
         };
     }
 
     spawnShootingStar() {
-        this.shootingStar = {
-            x: Math.random() * this.width * 0.7,
-            y: Math.random() * this.height * 0.35,
-            vx: Math.random() * 6 + 9,
-            vy: Math.random() * 3 + 3.5,
+        this.shootingStars.push({
+            x: Math.random() * this.width * 0.85,
+            y: Math.random() * this.height * 0.42,
+            vx: Math.random() * 7 + 10,
+            vy: Math.random() * 3.5 + 3.5,
             life: 1,
-            decay: 0.018
-        };
+            decay: Math.random() * 0.01 + 0.013,
+            len: Math.random() * 5 + 8
+        });
+    }
+
+    drawRingedPlanet(ctx, isDark) {
+        const px = this.width * 0.86 + Math.sin(this.time * 0.0004) * 14 - this.mouse.x * 16;
+        const py = this.height * 0.22 + Math.cos(this.time * 0.0003) * 10 - this.mouse.y * 12;
+        const pr = Math.max(24, Math.min(48, this.width * 0.036));
+
+        ctx.save();
+        ctx.translate(px, py);
+
+        // Outer halo
+        const halo = ctx.createRadialGradient(0, 0, pr * 0.6, 0, 0, pr * 2.4);
+        if (isDark) {
+            halo.addColorStop(0, 'rgba(99, 102, 241, 0.22)');
+            halo.addColorStop(0.55, 'rgba(20, 184, 166, 0.08)');
+            halo.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        } else {
+            halo.addColorStop(0, 'rgba(79, 70, 229, 0.14)');
+            halo.addColorStop(1, 'rgba(79, 70, 229, 0)');
+        }
+        ctx.fillStyle = halo;
+        ctx.beginPath();
+        ctx.arc(0, 0, pr * 2.4, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Back ring half
+        ctx.rotate(-0.34);
+        ctx.beginPath();
+        ctx.ellipse(0, 0, pr * 2.15, pr * 0.5, 0, Math.PI, Math.PI * 2);
+        ctx.strokeStyle = isDark ? 'rgba(94, 234, 212, 0.34)' : 'rgba(79, 70, 229, 0.26)';
+        ctx.lineWidth = pr * 0.16;
+        ctx.stroke();
+
+        // Planet sphere
+        ctx.rotate(0.34);
+        const body = ctx.createRadialGradient(-pr * 0.35, -pr * 0.35, pr * 0.15, 0, 0, pr);
+        if (isDark) {
+            body.addColorStop(0, '#38bdf8');
+            body.addColorStop(0.42, '#4f46e5');
+            body.addColorStop(1, '#090d24');
+        } else {
+            body.addColorStop(0, '#a5b4fc');
+            body.addColorStop(0.55, '#6366f1');
+            body.addColorStop(1, '#312e81');
+        }
+        ctx.globalAlpha = isDark ? 0.62 : 0.26;
+        ctx.fillStyle = body;
+        ctx.beginPath();
+        ctx.arc(0, 0, pr, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Front ring half
+        ctx.rotate(-0.34);
+        ctx.globalAlpha = isDark ? 0.55 : 0.28;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, pr * 2.15, pr * 0.5, 0, 0, Math.PI);
+        ctx.strokeStyle = isDark ? 'rgba(165, 180, 252, 0.68)' : 'rgba(15, 118, 110, 0.45)';
+        ctx.lineWidth = pr * 0.14;
+        ctx.stroke();
+        ctx.restore();
     }
 
     drawFrame() {
         const ctx = this.ctx;
         const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
+        this.time += 16.6;
+
+        // Smooth mouse parallax interpolation
+        this.mouse.x += (this.mouse.tx - this.mouse.x) * 0.04;
+        this.mouse.y += (this.mouse.ty - this.mouse.y) * 0.04;
+
         ctx.clearRect(0, 0, this.width, this.height);
 
-        // Twinkling starfield
+        // 1. Drifting cosmic nebula clouds
+        for (const n of this.nebulae) {
+            const nx = (n.x + Math.sin(this.time * n.speed + n.phase) * 0.045) * this.width - this.mouse.x * 12;
+            const ny = (n.y + Math.cos(this.time * n.speed * 0.8 + n.phase) * 0.04) * this.height - this.mouse.y * 10;
+            const nr = n.r * Math.max(this.width, this.height);
+            const g = ctx.createRadialGradient(nx, ny, 0, nx, ny, nr);
+            const rgb = isDark ? n.darkRgb : n.lightRgb;
+            const peak = isDark ? 0.16 : 0.09;
+            g.addColorStop(0, `rgba(${rgb}, ${peak})`);
+            g.addColorStop(0.55, `rgba(${rgb}, ${peak * 0.35})`);
+            g.addColorStop(1, `rgba(${rgb}, 0)`);
+            ctx.fillStyle = g;
+            ctx.beginPath();
+            ctx.arc(nx, ny, nr, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        // 2. Subtle ringed planet
+        this.drawRingedPlanet(ctx, isDark);
+
+        // 3. Multi-depth twinkling starfield
         for (const s of this.stars) {
             s.twinkle += s.twinkleSpeed;
-            const alpha = s.a * (0.65 + 0.35 * Math.sin(s.twinkle));
+            if (!this.reducedMotion) {
+                s.x += s.driftX;
+                s.y += s.driftY;
+                if (s.x < -4) s.x = this.width + 4;
+                if (s.x > this.width + 4) s.x = -4;
+                if (s.y < -4) s.y = this.height + 4;
+            }
+            const px = s.x - this.mouse.x * (s.depth * 18);
+            const py = s.y - this.mouse.y * (s.depth * 14);
+            const alpha = s.a * (0.55 + 0.45 * Math.sin(s.twinkle));
+
             ctx.beginPath();
-            ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+            ctx.arc(px, py, s.r, 0, Math.PI * 2);
             if (isDark) {
                 ctx.fillStyle = s.hue;
                 ctx.globalAlpha = alpha;
             } else {
-                ctx.fillStyle = s.hue === '#e2e8f0' ? '#4338ca' : (s.hue === '#818cf8' ? '#4f46e5' : '#0d9488');
-                ctx.globalAlpha = alpha * 0.55;
+                ctx.fillStyle = s.hue === '#f1f5f9' ? '#4338ca' : (s.hue === '#a5b4fc' ? '#4f46e5' : '#0d9488');
+                ctx.globalAlpha = alpha * 0.52;
             }
             ctx.fill();
+
+            // Soft halo on bright near stars in dark mode
+            if (isDark && s.depth > 0.85) {
+                ctx.beginPath();
+                ctx.arc(px, py, s.r * 2.8, 0, Math.PI * 2);
+                ctx.globalAlpha = alpha * 0.16;
+                ctx.fill();
+            }
         }
         ctx.globalAlpha = 1;
 
-        // Subtle outward warp streaks (starship viewport effect)
-        const maxR = Math.hypot(this.width, this.height) * 0.65;
+        // 4. Outward warp-speed starlight streams (starship viewport effect)
+        const maxR = Math.hypot(this.width, this.height) * 0.68;
+        const vcx = this.cx - this.mouse.x * 22;
+        const vcy = this.cy - this.mouse.y * 16;
         for (let i = 0; i < this.streaks.length; i++) {
             const st = this.streaks[i];
-            const px = this.cx + Math.cos(st.angle) * st.dist;
-            const py = this.cy + Math.sin(st.angle) * st.dist;
-            const tail = Math.min(st.len, st.dist * 0.14);
-            const tx = this.cx + Math.cos(st.angle) * Math.max(0, st.dist - tail);
-            const ty = this.cy + Math.sin(st.angle) * Math.max(0, st.dist - tail);
-            const fade = Math.min(1, st.dist / 220) * (isDark ? 0.36 : 0.24);
+            const px = vcx + Math.cos(st.angle) * st.dist;
+            const py = vcy + Math.sin(st.angle) * st.dist;
+            const tail = Math.min(st.len * (1 + st.dist / 600), st.dist * 0.18);
+            const tx = vcx + Math.cos(st.angle) * Math.max(0, st.dist - tail);
+            const ty = vcy + Math.sin(st.angle) * Math.max(0, st.dist - tail);
+            const fade = Math.min(1, st.dist / 180) * (isDark ? 0.44 : 0.28);
 
             const grad = ctx.createLinearGradient(tx, ty, px, py);
             const rgb = isDark ? st.tint : '67, 56, 202';
             grad.addColorStop(0, `rgba(${rgb}, 0)`);
             grad.addColorStop(1, `rgba(${rgb}, ${fade})`);
             ctx.strokeStyle = grad;
-            ctx.lineWidth = isDark ? 1.25 : 1;
+            ctx.lineWidth = isDark ? st.width * 1.15 : st.width;
             ctx.beginPath();
             ctx.moveTo(tx, ty);
             ctx.lineTo(px, py);
             ctx.stroke();
 
             if (!this.reducedMotion) {
-                st.dist += st.speed * (1 + st.dist / 420);
+                st.dist += st.speed * (1 + st.dist / 320);
                 if (st.dist > maxR) {
                     this.streaks[i] = this.makeStreak(false);
                 }
             }
         }
 
-        // Occasional shooting star in both themes
+        // 5. Frequent shooting stars / meteors in both themes
         if (!this.reducedMotion) {
-            if (!this.shootingStar && Math.random() < 0.004) {
+            if (this.shootingStars.length < 2 && Math.random() < 0.012) {
                 this.spawnShootingStar();
             }
-            if (this.shootingStar) {
-                const ss = this.shootingStar;
+            for (let i = this.shootingStars.length - 1; i >= 0; i--) {
+                const ss = this.shootingStars[i];
                 const grad = ctx.createLinearGradient(
-                    ss.x - ss.vx * 8, ss.y - ss.vy * 8, ss.x, ss.y
+                    ss.x - ss.vx * ss.len, ss.y - ss.vy * ss.len, ss.x, ss.y
                 );
                 if (isDark) {
                     grad.addColorStop(0, 'rgba(94, 234, 212, 0)');
-                    grad.addColorStop(1, `rgba(224, 242, 254, ${ss.life * 0.85})`);
+                    grad.addColorStop(0.65, `rgba(165, 180, 252, ${ss.life * 0.45})`);
+                    grad.addColorStop(1, `rgba(255, 255, 255, ${ss.life * 0.92})`);
                 } else {
                     grad.addColorStop(0, 'rgba(79, 70, 229, 0)');
-                    grad.addColorStop(1, `rgba(15, 118, 110, ${ss.life * 0.55})`);
+                    grad.addColorStop(1, `rgba(15, 118, 110, ${ss.life * 0.58})`);
                 }
                 ctx.strokeStyle = grad;
-                ctx.lineWidth = 1.8;
+                ctx.lineWidth = isDark ? 2.1 : 1.7;
                 ctx.beginPath();
-                ctx.moveTo(ss.x - ss.vx * 8, ss.y - ss.vy * 8);
+                ctx.moveTo(ss.x - ss.vx * ss.len, ss.y - ss.vy * ss.len);
                 ctx.lineTo(ss.x, ss.y);
                 ctx.stroke();
+
+                // Bright meteor head
+                ctx.beginPath();
+                ctx.arc(ss.x, ss.y, isDark ? 2.2 : 1.7, 0, Math.PI * 2);
+                ctx.fillStyle = isDark ? `rgba(255,255,255,${ss.life})` : `rgba(15,118,110,${ss.life * 0.7})`;
+                ctx.fill();
 
                 ss.x += ss.vx;
                 ss.y += ss.vy;
                 ss.life -= ss.decay;
-                if (ss.life <= 0 || ss.x > this.width + 120 || ss.y > this.height + 120) {
-                    this.shootingStar = null;
+                if (ss.life <= 0 || ss.x > this.width + 160 || ss.y > this.height + 160) {
+                    this.shootingStars.splice(i, 1);
                 }
             }
         }
