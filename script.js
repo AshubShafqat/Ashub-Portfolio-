@@ -7,12 +7,14 @@ const portfolioData = {
     { name: "Java Script", category: "programming", icon: "Js" },
     { name: "Python", category: "programming", icon: "🐍" },
     { name: "C++", category: "programming", icon: "C++" },
+    { name: "SQL", category: "programming", icon: "🗃️" },
     
      // Machine Learning
     { name: "Pandas", category: "machinelearning", icon: "🐼" },
     { name: "NumPy", category: "machinelearning", icon: "🔢" },
     { name: "Matplotlib", category: "machinelearning", icon: "📈" },
     { name: "Scikit-learn", category: "machinelearning", icon: "🛠️" },
+    { name: "Machine Learning", category: "machinelearning", icon: "🤖" },
 
      // Deep Learning
     { name: "NLP", category: "deeplearning", icon: "📝" },
@@ -26,25 +28,47 @@ const portfolioData = {
     { name: "Gemini", category: "generativeai", icon: "🔮" },
     { name: "LLaMA 3", category: "generativeai", icon: "🦙" },
     { name: "Groq", category: "generativeai", icon: "⚡" },
+    { name: "LLMs", category: "generativeai", icon: "💬" },
+    { name: "OpenAI API", category: "generativeai", icon: "✨" },
+    { name: "FAISS", category: "generativeai", icon: "🔎" },
+    { name: "Agentic AI", category: "generativeai", icon: "🕹️" },
+    { name: "LangGraph", category: "generativeai", icon: "🕸️" },
+    { name: "Model Context Protocol (MCP)", category: "generativeai", icon: "🔌" },
+    { name: "IBM Watsonx", category: "generativeai", icon: "🏢" },
 
 
     // Backend
     { name: "PHP,Laravel", category: "backend", icon: "🛠️" },
     { name: "FastAPI", category: "backend", icon: "⚡" },
     { name: "Flask", category: "backend", icon: "🍶" },
+    { name: "Django", category: "backend", icon: "🎸" },
+    { name: "Node.js", category: "backend", icon: "🟢" },
+    { name: "REST APIs", category: "backend", icon: "🔗" },
+    { name: "Authentication", category: "backend", icon: "🔐" },
+    { name: "MySQL", category: "backend", icon: "🐬" },
+    { name: "PostgreSQL", category: "backend", icon: "🐘" },
+    { name: "MongoDB", category: "backend", icon: "🍃" },
+    { name: "Supabase", category: "backend", icon: "⚡" },
+    { name: "Data Modelling", category: "backend", icon: "🧩" },
     
 
     // Frontend
     { name: "HTML", category: "frontend", icon: "📝" },
     { name: "CSS", category: "frontend", icon: "🎨" },
-    { name: "Java Sricpt", category: "frontend", icon: "🖥️" },
+    { name: "JavaScript", category: "frontend", icon: "🖥️" },
+    { name: "React", category: "frontend", icon: "⚛️" },
+    { name: "Next.js", category: "frontend", icon: "▲" },
+    { name: "Bootstrap", category: "frontend", icon: "🅱️" },
     { name: "Gradio", category: "frontend", icon: "🧪" },
   
     // Tools & Platforms
    { name: "GitHub", category: "tools", icon: "🐙" },        // Official GitHub Octocat
    { name: "Hashnode", category: "tools", icon: "✍️" },
 
-   { name: "Git", category: "tools", icon: "🔧" },           // Git is about version control (tools/mechanics)
+   { name: "Git", category: "tools", icon: "🔧" },
+   { name: "GitLab", category: "tools", icon: "🦊" },
+   { name: "Docker", category: "tools", icon: "🐳" },
+   { name: "n8n", category: "tools", icon: "🔄" },           // Git is about version control (tools/mechanics)
    { name: "Matlab", category: "tools", icon: "📊" },      // Data visualization & BI dashboard
    { name: "Visual Studio", category: "tools", icon: "💻" },  // ML + Notebooks (brain = intelligence)
    { name: "Jupyter Notebook", category: "tools", icon: "📓" }, // Literal notebook
@@ -134,7 +158,42 @@ const portfolioData = {
             tech: ["NLP","Flask", "Pytorch", "Transformers","HTML/CSS"],
             github: "https://github.com/AshubShafqat",
         },
-       
+        {
+            id: 10,
+            title: "AgroReef (Final Year Project)",
+            description: "Mobile-first agricultural Progressive Web App for Pakistani farmers. Runs an agentic AI pipeline fusing live GPS, weather, field records, market prices, and vision input to produce grounded farming advice in Urdu or English.",
+            image: "assets/agroreef.png",
+            category: "agenticai",
+            tech: ["Agentic AI", "PWA"],
+            github: "https://github.com/AshubShafqat/AgroReef-FYP",
+        },
+        {
+            id: 11,
+            title: "Jobs Radar",
+            description: "Automated job monitoring pipeline that scrapes 20+ job boards every 20 minutes, AI-scores every job, and delivers the best matches to WhatsApp.",
+            image: "assets/jobs-radar.png",
+            category: "web",
+            tech: ["FastAPI", "PostgreSQL", "n8n", "OpenWA", "Next.js", "Docker"],
+            github: "https://github.com/AshubShafqat/Jobs-Radar",
+        },
+        {
+            id: 12,
+            title: "AgenticAI-ResearchLab",
+            description: "Multi-agent research assistant using FAISS vector search and MCP for document-level analysis; built for HackNation 2025.",
+            image: "assets/research-lab.png",
+            category: "agenticai",
+            tech: ["Python", "FAISS", "OpenAI API", "MCP"],
+            github: "https://github.com/AshubShafqat/AgenticAI-ResearchLab",
+        },
+        {
+            id: 13,
+            title: "AgriVision Pro",
+            description: "Multimodal AI crop-disease consultant with agentic, weather-aware spraying advice and live market search; built for the Gemini API Developer Competition (Team BlueMinds).",
+            image: "assets/agrivision-pro.png",
+            category: "agenticai",
+            tech: ["Python", "Gemini 3", "Streamlit"],
+            github: "https://github.com/AshubShafqat/gemini-3-hackathon",
+        },
     ]
 };
 
@@ -333,13 +392,14 @@ class ProjectsFilter {
         projectsGrid.innerHTML = filteredProjects.map(project => `
             <div class="project-card" data-category="${project.category}">
                 <div class="project-image">
-                    <img src="${project.image}" alt="${project.title}" class="project-img">
-                    <div class="project-overlay">
-                        <a href="${project.github}" target="_blank" class="project-link">
-                            <i class="fab fa-github"></i>
+                    ${project.image
+                        ? `<img src="${project.image}" alt="${project.title} project screenshot" class="project-img">`
+                        : `<div class="project-img project-img-placeholder" role="img" aria-label="${project.title} (no screenshot available)"><span aria-hidden="true">${project.title.replace(/[^A-Za-z0-9 ]/g, '').split(' ').filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase()}</span></div>`}
+                    ${project.github ? `<div class="project-overlay">
+                        <a href="${project.github}" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="View ${project.title} on GitHub">
+                            <i class="fab fa-github" aria-hidden="true"></i>
                         </a>
-                         
-                    </div>
+                    </div>` : ''}
                 </div>
                 <div class="project-content">
                     <div class="project-header">
@@ -416,6 +476,20 @@ class Navigation {
             link.addEventListener('click', (e) => this.handleNavClick(e));
         });
         
+        // Close mobile menu with Escape or when tapping outside it
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && this.navMenu.classList.contains('active')) {
+                this.toggleMobileMenu();
+                this.navToggle.focus();
+            }
+        });
+        document.addEventListener('click', (e) => {
+            if (this.navMenu.classList.contains('active') &&
+                !this.navMenu.contains(e.target) && !this.navToggle.contains(e.target)) {
+                this.toggleMobileMenu();
+            }
+        });
+
         // Smooth scroll for hero buttons
         const heroButtons = document.querySelectorAll('.hero-buttons a[href^="#"]');
         heroButtons.forEach(button => {
@@ -433,13 +507,16 @@ class Navigation {
     
     toggleMobileMenu() {
         this.navMenu.classList.toggle('active');
+        const isOpen = this.navMenu.classList.contains('active');
         const icon = this.navToggle.querySelector('i');
-        icon.className = this.navMenu.classList.contains('active') ? 'fas fa-times' : 'fas fa-bars';
+        icon.className = isOpen ? 'fas fa-times' : 'fas fa-bars';
+        this.navToggle.setAttribute('aria-expanded', String(isOpen));
+        this.navToggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
     }
     
     handleNavClick(e) {
         e.preventDefault();
-        const targetId = e.target.getAttribute('href');
+        const targetId = e.currentTarget.getAttribute('href');
         const targetElement = document.querySelector(targetId);
         
         if (targetElement) {
@@ -472,20 +549,31 @@ class ContactForm {
         }
     }
     
+    buildMailto(data) {
+        const body = [
+            data.message.trim(),
+            '',
+            '---',
+            'From: ' + data.name.trim(),
+            'Reply-to: ' + data.email.trim()
+        ].join('\n');
+
+        return 'mailto:ashubshafqat@gmail.com'
+            + '?subject=' + encodeURIComponent((data.subject || '').trim())
+            + '&body=' + encodeURIComponent(body);
+    }
+
     handleSubmit(e) {
         e.preventDefault();
-        
-        const formData = new FormData(this.form);
-        const data = Object.fromEntries(formData);
-        
-        // Here you would typically send the data to a server
-        console.log('Form submitted:', data);
-        
-        // Show success message (you can customize this)
-        alert('Thank you for your message! I\'ll get back to you soon.');
-        
-        // Reset form
-        this.form.reset();
+
+        const mailto = this.buildMailto(Object.fromEntries(new FormData(this.form)));
+
+        const status = document.getElementById('form-status');
+        if (status) {
+            status.textContent = 'Your email app should open with this message ready to send. If nothing opens, email me directly at ashubshafqat@gmail.com.';
+            status.hidden = false;
+        }
+        window.location.href = mailto;
     }
 }
 
@@ -497,7 +585,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Initialize typing animation
     const typedElement = document.getElementById('typed-text');
     if (typedElement) {
-        const texts = ['Software Engineering Student','Full Stack Developer','Explorer'];
+        const texts = ['AI Engineer','Full Stack Software Developer','Software Engineering Graduate','Explorer'];
         window.typingAnimation = new TypingAnimation(typedElement, texts);
     }
     
