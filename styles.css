@@ -2012,3 +2012,342 @@ html, body {
         padding: 1.35rem;
     }
 }
+
+
+/* =========================================================
+   Unique Architectural Grid & Aurora Background + Resume Actions
+   ========================================================= */
+
+/* Light mode: crisp paper canvas with subtle architectural dots & soft indigo/teal wash */
+body {
+    background-image:
+        radial-gradient(circle at 12% 18%, rgba(79, 70, 229, 0.06), transparent 36%),
+        radial-gradient(circle at 88% 72%, rgba(15, 118, 110, 0.06), transparent 40%),
+        radial-gradient(rgba(15, 23, 42, 0.055) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 26px 26px;
+    background-attachment: fixed;
+}
+
+[data-theme="dark"] body {
+    background-image:
+        radial-gradient(circle at 15% 15%, rgba(79, 70, 229, 0.16), transparent 42%),
+        radial-gradient(circle at 85% 65%, rgba(20, 184, 166, 0.12), transparent 44%),
+        radial-gradient(rgba(148, 163, 184, 0.11) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 28px 28px;
+    background-attachment: fixed;
+}
+
+/* Unique layered Hero backdrop: fine diagonal blueprint lines + dual radial aurora */
+.hero {
+    background:
+        radial-gradient(ellipse 65% 55% at 18% 22%, rgba(79, 70, 229, 0.14), transparent 70%),
+        radial-gradient(ellipse 60% 50% at 82% 78%, rgba(15, 118, 110, 0.15), transparent 70%),
+        repeating-linear-gradient(
+            -45deg,
+            rgba(79, 70, 229, 0.025) 0,
+            rgba(79, 70, 229, 0.025) 1px,
+            transparent 1px,
+            transparent 28px
+        ),
+        var(--gradient-hero);
+}
+
+[data-theme="dark"] .hero {
+    background:
+        radial-gradient(ellipse 65% 55% at 18% 20%, rgba(99, 102, 241, 0.28), transparent 68%),
+        radial-gradient(ellipse 55% 50% at 84% 76%, rgba(15, 118, 110, 0.30), transparent 68%),
+        radial-gradient(ellipse 40% 35% at 55% 10%, rgba(14, 165, 233, 0.12), transparent 70%),
+        repeating-linear-gradient(
+            -45deg,
+            rgba(165, 180, 252, 0.04) 0,
+            rgba(165, 180, 252, 0.04) 1px,
+            transparent 1px,
+            transparent 28px
+        ),
+        linear-gradient(160deg, #0b1120 0%, #0f172a 55%, #0c2329 100%);
+}
+
+/* Semi-transparent alt sections so the background texture subtly breathes through */
+.section-alt {
+    background-color: rgba(248, 250, 252, 0.86);
+    backdrop-filter: blur(2px);
+}
+
+[data-theme="dark"] .section-alt {
+    background-color: rgba(30, 41, 59, 0.72);
+    backdrop-filter: blur(4px);
+}
+
+/* High-contrast outline secondary button for View/Download Resume */
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+}
+
+.hero-buttons .btn {
+    padding: 0.75rem 1.35rem;
+    font-size: 0.95rem;
+    border-radius: 0.65rem;
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.82);
+    color: #3730a3;
+    border: 1.5px solid #4f46e5;
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-secondary:hover {
+    background: var(--gradient-action);
+    border-color: transparent;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+[data-theme="dark"] .btn-secondary {
+    background: rgba(15, 23, 42, 0.72);
+    color: #e0e7ff;
+    border-color: #818cf8;
+}
+
+[data-theme="dark"] .btn-secondary:hover {
+    background: var(--gradient-action);
+    border-color: transparent;
+    color: #ffffff;
+}
+
+/* Subtle top sheen on elevated cards */
+.project-card,
+.award-card,
+.blog-card,
+.now-card,
+.contact-form-container,
+.timeline-content {
+    backdrop-filter: blur(6px);
+}
+
+.project-card:hover,
+.award-card:hover,
+.blog-card:hover {
+    border-color: rgba(99, 102, 241, 0.55);
+}
+
+.skill-card:hover,
+.highlight-card:hover,
+.cert-card:hover {
+    border-color: rgba(20, 184, 166, 0.55);
+}
+
+@media (max-width: 768px) {
+    body,
+    [data-theme="dark"] body {
+        background-attachment: scroll;
+    }
+    .hero-buttons {
+        width: 100%;
+    }
+    .hero-buttons .btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+
+/* =========================================================
+   Naturalized About Alignment & Ambient Background Animations
+   ========================================================= */
+
+/* About section: balanced editorial alignment */
+.about-content {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+}
+
+.about-text {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding: 2rem 2rem 2rem 2.25rem;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-left: 4px solid #4f46e5;
+    border-radius: var(--border-radius-xl);
+    box-shadow: var(--shadow-md);
+}
+
+[data-theme="dark"] .about-text {
+    background: rgba(30, 41, 59, 0.72);
+    backdrop-filter: blur(8px);
+}
+
+.about-text .about-description {
+    margin-bottom: 0;
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: var(--text-secondary);
+}
+
+.about-text .about-description strong {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+/* Smooth animated aurora orbs in Hero backdrop */
+.hero-bg {
+    pointer-events: none;
+}
+
+.hero-shape {
+    filter: blur(64px);
+    opacity: 0.55;
+    will-change: transform;
+}
+
+.hero-shape-1 {
+    width: 28rem;
+    height: 28rem;
+    background: radial-gradient(circle, rgba(99, 102, 241, 0.48), transparent 70%);
+    animation: auroraDriftA 14s ease-in-out infinite alternate;
+}
+
+.hero-shape-2 {
+    width: 30rem;
+    height: 30rem;
+    background: radial-gradient(circle, rgba(20, 184, 166, 0.42), transparent 70%);
+    animation: auroraDriftB 18s ease-in-out infinite alternate;
+}
+
+[data-theme="dark"] .hero-shape-1 {
+    background: radial-gradient(circle, rgba(99, 102, 241, 0.55), transparent 70%);
+}
+
+[data-theme="dark"] .hero-shape-2 {
+    background: radial-gradient(circle, rgba(20, 184, 166, 0.45), transparent 70%);
+}
+
+@keyframes auroraDriftA {
+    0%   { transform: translate(0, 0) scale(1); }
+    50%  { transform: translate(-45px, 35px) scale(1.12); }
+    100% { transform: translate(25px, 55px) scale(0.95); }
+}
+
+@keyframes auroraDriftB {
+    0%   { transform: translate(0, 0) scale(1); }
+    50%  { transform: translate(55px, -35px) scale(1.15); }
+    100% { transform: translate(-20px, -50px) scale(0.96); }
+}
+
+/* Gentle animated gradient shift on hero name & dividers */
+.gradient-text {
+    background: linear-gradient(120deg, #4f46e5, #0f766e, #06b6d4, #4f46e5);
+    background-size: 240% 240%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradientShift 8s ease infinite;
+}
+
+.section-divider {
+    background: linear-gradient(90deg, #4f46e5, #14b8a6, #4f46e5);
+    background-size: 200% 100%;
+    animation: dividerFlow 6s linear infinite;
+}
+
+@keyframes gradientShift {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes dividerFlow {
+    0%   { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+}
+
+/* Soft breathing glow ring around profile photo */
+.profile-ring {
+    animation: ringGlow 5s ease-in-out infinite;
+}
+
+@keyframes ringGlow {
+    0%, 100% { box-shadow: 0 18px 45px rgba(79, 70, 229, 0.25); }
+    50%      { box-shadow: 0 22px 60px rgba(20, 184, 166, 0.35); }
+}
+
+/* Tactile micro-interactions on cards & icons */
+.highlight-card,
+.skill-card,
+.project-card,
+.award-card,
+.cert-card,
+.blog-card,
+.now-card,
+.timeline-content,
+.contact-method {
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.28s ease;
+}
+
+.highlight-card:hover .highlight-icon i,
+.award-card:hover .award-icon i,
+.now-card:hover .now-role {
+    transform: scale(1.12);
+    transition: transform 0.25s ease;
+}
+
+.highlight-card:hover,
+.cert-card:hover,
+.now-card:hover,
+.timeline-content:hover,
+.contact-method:hover {
+    transform: translateY(-4px);
+}
+
+/* Slow ambient background pulse on dot canvas */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    background:
+        radial-gradient(600px circle at 20% 30%, rgba(79, 70, 229, 0.055), transparent 60%),
+        radial-gradient(500px circle at 80% 70%, rgba(20, 184, 166, 0.055), transparent 60%);
+    animation: ambientFloat 22s ease-in-out infinite alternate;
+}
+
+[data-theme="dark"] body::before {
+    background:
+        radial-gradient(700px circle at 20% 25%, rgba(99, 102, 241, 0.14), transparent 60%),
+        radial-gradient(650px circle at 82% 72%, rgba(20, 184, 166, 0.11), transparent 60%);
+}
+
+@keyframes ambientFloat {
+    0%   { transform: translate3d(0, 0, 0); }
+    100% { transform: translate3d(24px, -28px, 0); }
+}
+
+@media (max-width: 1024px) {
+    .about-content {
+        grid-template-columns: 1fr;
+    }
+    .about-text {
+        padding: 1.5rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body::before,
+    .hero-shape-1,
+    .hero-shape-2,
+    .gradient-text,
+    .section-divider,
+    .profile-ring {
+        animation: none !important;
+    }
+}
