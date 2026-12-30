@@ -693,6 +693,132 @@ class StarfieldBackground {
         // Rich outward warp-speed starlight streams
         const streakCount = Math.min(85, Math.max(46, Math.floor(this.width / 18)));
         this.streaks = Array.from({ length: streakCount }, () => this.makeStreak(true));
+
+        // Sleek cruising spacecraft / starfighters across parallax depths
+        const shipCount = this.width < 640 ? 2 : 4;
+        this.ships = Array.from({ length: shipCount }, (_, i) => this.makeShip(i, true));
+    }
+
+    makeShip(index, randomX = false) {
+        const dir = index % 2 === 0 ? 1 : -1;
+        const scale = 0.65 + (index % 3) * 0.28;
+        const speed = (0.48 + (index % 3) * 0.24) * dir;
+        const bandY = [0.22, 0.48, 0.72, 0.34][index % 4];
+        return {
+            x: randomX ? Math.random() * this.width : (dir > 0 ? -90 : this.width + 90),
+            baseY: this.height * bandY + (Math.random() - 0.5) * 60,
+            y: this.height * bandY,
+            dir,
+            scale,
+            speed,
+            phase: Math.random() * Math.PI * 2,
+            amp: 8 + Math.random() * 12,
+            tilt: dir > 0 ? -0.05 : 0.05,
+            trailColor: index % 2 === 0 ? '94, 234, 212' : '165, 180, 252'
+        };
+    }
+
+    drawSpaceships(ctx, isDark) {
+        if (!this.ships) return;
+        for (let i = 0; i < this.ships.length; i++) {
+            const sh = this.ships[i];
+            if (!this.reducedMotion) {
+                sh.x += sh.speed;
+                sh.phase += 0.012;
+                sh.y = sh.baseY + Math.sin(sh.phase) * sh.amp;
+                if (sh.dir > 0 && sh.x > this.width + 110) {
+                    this.ships[i] = this.makeShip(i, false);
+                } else if (sh.dir < 0 && sh.x < -110) {
+                    this.ships[i] = this.makeShip(i, false);
+                }
+            }
+
+            const sx = sh.x - this.mouse.x * (10 * sh.scale);
+            const sy = sh.y - this.mouse.y * (8 * sh.scale);
+
+            ctx.save();
+            ctx.translate(sx, sy);
+            ctx.rotate(sh.tilt + Math.cos(sh.phase) * 0.03 * sh.dir);
+            ctx.scale(sh.dir * sh.scale, sh.scale);
+
+            // Ion thruster exhaust trail
+            const trailLen = 58 + Math.sin(this.time * 0.018 + i) * 10;
+            const tGrad = ctx.createLinearGradient(-trailLen, 0, -10, 0);
+            const rgb = isDark ? sh.trailColor : '79, 70, 229';
+            tGrad.addColorStop(0, `rgba(${rgb}, 0)`);
+            tGrad.addColorStop(0.65, `rgba(${rgb}, ${isDark ? 0.28 : 0.16})`);
+            tGrad.addColorStop(1, `rgba(${rgb}, ${isDark ? 0.72 : 0.42})`);
+            ctx.fillStyle = tGrad;
+            ctx.beginPath();
+            ctx.moveTo(-10, -2.5);
+            ctx.lineTo(-trailLen, 0);
+            ctx.lineTo(-10, 2.5);
+            ctx.closePath();
+            ctx.fill();
+
+            // Thruster core glow
+            ctx.beginPath();
+            ctx.arc(-11, 0, 3.2, 0, Math.PI * 2);
+            ctx.fillStyle = isDark ? 'rgba(224, 242, 254, 0.92)' : 'rgba(15, 118, 110, 0.7)';
+            ctx.fill();
+
+            // Sleek delta starfighter fuselage
+            ctx.globalAlpha = isDark ? 0.85 : 0.48;
+            ctx.beginPath();
+            ctx.moveTo(19, 0);
+            ctx.lineTo(3, -4.5);
+            ctx.lineTo(-11, -11);
+            ctx.lineTo(-7, -2.8);
+            ctx.lineTo(-11, 0);
+            ctx.lineTo(-7, 2.8);
+            ctx.lineTo(-11, 11);
+            ctx.lineTo(3, 4.5);
+            ctx.closePath();
+
+            const hull = ctx.createLinearGradient(-11, -10, 18, 4);
+            if (isDark) {
+                hull.addColorStop(0, '#334155');
+                hull.addColorStop(0.5, '#cbd5e1');
+                hull.addColorStop(1, '#f8fafc');
+            } else {
+                hull.addColorStop(0, '#4f46e5');
+                hull.addColorStop(1, '#0f766e');
+            }
+            ctx.fillStyle = hull;
+            ctx.fill();
+
+            // Cockpit canopy accent
+            ctx.beginPath();
+            ctx.ellipse(5, 0, 4.5, 1.8, 0, 0, Math.PI * 2);
+            ctx.fillStyle = isDark ? '#5eead4' : '#e0e7ff';
+            ctx.fill();
+
+            ctx.restore();
+        }
+    }
+
+    drawSatellite(ctx, isDark, px, py, pr) {
+        const ang = this.time * 0.00055;
+        const sx = px + Math.cos(ang) * (pr * 2.55);
+        const sy = py + Math.sin(ang) * (pr * 0.85);
+        ctx.save();
+        ctx.translate(sx, sy);
+        ctx.rotate(ang * 0.4);
+        ctx.globalAlpha = isDark ? 0.78 : 0.45;
+        // Twin solar panels
+        ctx.fillStyle = isDark ? '#38bdf8' : '#4f46e5';
+        ctx.fillRect(-13, -2.5, 8, 5);
+        ctx.fillRect(5, -2.5, 8, 5);
+        // Core body
+        ctx.fillStyle = isDark ? '#e2e8f0' : '#0f172a';
+        ctx.fillRect(-3.5, -3.5, 7, 7);
+        // Blinking beacon
+        const blink = 0.4 + 0.6 * Math.abs(Math.sin(this.time * 0.004));
+        ctx.beginPath();
+        ctx.arc(0, -6.5, 1.8, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(94, 234, 212, ${blink})`;
+        ctx.fill();
+        ctx.restore();
     }
 
     makeStreak(randomDist = false) {
@@ -779,6 +905,9 @@ class StarfieldBackground {
         ctx.lineWidth = pr * 0.14;
         ctx.stroke();
         ctx.restore();
+
+        // Orbiting satellite around the ringed planet
+        this.drawSatellite(ctx, isDark, px, py, pr);
     }
 
     drawFrame() {
@@ -918,6 +1047,9 @@ class StarfieldBackground {
                 }
             }
         }
+
+        // 6. Sleek cruising spacecraft / starfighters
+        this.drawSpaceships(ctx, isDark);
     }
 
     animate() {
