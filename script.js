@@ -848,18 +848,18 @@ class StarfieldBackground {
     }
 
     drawRingedPlanet(ctx, isDark) {
-        const px = this.width * 0.86 + Math.sin(this.time * 0.0004) * 14 - this.mouse.x * 16;
-        const py = this.height * 0.22 + Math.cos(this.time * 0.0003) * 10 - this.mouse.y * 12;
-        const pr = Math.max(24, Math.min(48, this.width * 0.036));
+        const px = this.width * 0.90 + Math.sin(this.time * 0.00035) * 10 - this.mouse.x * 14;
+        const py = this.height * 0.15 + Math.cos(this.time * 0.00028) * 7 - this.mouse.y * 10;
+        const pr = Math.max(18, Math.min(30, this.width * 0.024));
 
         ctx.save();
         ctx.translate(px, py);
 
-        // Outer halo
-        const halo = ctx.createRadialGradient(0, 0, pr * 0.6, 0, 0, pr * 2.4);
+        // Soft ambient atmospheric halo
+        const halo = ctx.createRadialGradient(0, 0, pr * 0.8, 0, 0, pr * 3.0);
         if (isDark) {
-            halo.addColorStop(0, 'rgba(99, 102, 241, 0.22)');
-            halo.addColorStop(0.55, 'rgba(20, 184, 166, 0.08)');
+            halo.addColorStop(0, 'rgba(56, 189, 248, 0.22)');
+            halo.addColorStop(0.45, 'rgba(79, 70, 229, 0.12)');
             halo.addColorStop(1, 'rgba(0, 0, 0, 0)');
         } else {
             halo.addColorStop(0, 'rgba(79, 70, 229, 0.14)');
@@ -867,43 +867,102 @@ class StarfieldBackground {
         }
         ctx.fillStyle = halo;
         ctx.beginPath();
-        ctx.arc(0, 0, pr * 2.4, 0, Math.PI * 2);
+        ctx.arc(0, 0, pr * 3.0, 0, Math.PI * 2);
         ctx.fill();
 
-        // Back ring half
-        ctx.rotate(-0.34);
+        // Outer delicate orbital track (dashed)
+        ctx.save();
+        ctx.rotate(-0.32);
+        ctx.setLineDash([4, 7]);
         ctx.beginPath();
-        ctx.ellipse(0, 0, pr * 2.15, pr * 0.5, 0, Math.PI, Math.PI * 2);
-        ctx.strokeStyle = isDark ? 'rgba(94, 234, 212, 0.34)' : 'rgba(79, 70, 229, 0.26)';
-        ctx.lineWidth = pr * 0.16;
+        ctx.ellipse(0, 0, pr * 2.85, pr * 0.86, 0, 0, Math.PI * 2);
+        ctx.strokeStyle = isDark ? 'rgba(148, 163, 184, 0.22)' : 'rgba(79, 70, 229, 0.16)';
+        ctx.lineWidth = 1;
         ctx.stroke();
+        ctx.setLineDash([]);
 
-        // Planet sphere
-        ctx.rotate(0.34);
-        const body = ctx.createRadialGradient(-pr * 0.35, -pr * 0.35, pr * 0.15, 0, 0, pr);
-        if (isDark) {
-            body.addColorStop(0, '#38bdf8');
-            body.addColorStop(0.42, '#4f46e5');
-            body.addColorStop(1, '#090d24');
-        } else {
-            body.addColorStop(0, '#a5b4fc');
-            body.addColorStop(0.55, '#6366f1');
-            body.addColorStop(1, '#312e81');
+        // Back multi-band thin rings
+        for (const [rx, ry, lw, alpha] of [
+            [2.05, 0.44, 1.4, isDark ? 0.42 : 0.26],
+            [1.76, 0.37, 2.4, isDark ? 0.32 : 0.20],
+            [1.52, 0.32, 1.0, isDark ? 0.50 : 0.30]
+        ]) {
+            ctx.beginPath();
+            ctx.ellipse(0, 0, pr * rx, pr * ry, 0, Math.PI, Math.PI * 2);
+            ctx.strokeStyle = isDark
+                ? `rgba(165, 180, 252, ${alpha})`
+                : `rgba(79, 70, 229, ${alpha})`;
+            ctx.lineWidth = lw;
+            ctx.stroke();
         }
-        ctx.globalAlpha = isDark ? 0.62 : 0.26;
-        ctx.fillStyle = body;
+        ctx.restore();
+
+        // Planet sphere with smooth crescent limb & shadow terminator
+        ctx.save();
         ctx.beginPath();
         ctx.arc(0, 0, pr, 0, Math.PI * 2);
+        ctx.clip();
+
+        const body = ctx.createRadialGradient(-pr * 0.45, -pr * 0.4, pr * 0.1, 0, 0, pr * 1.15);
+        if (isDark) {
+            body.addColorStop(0, '#bae6fd');
+            body.addColorStop(0.28, '#38bdf8');
+            body.addColorStop(0.58, '#312e81');
+            body.addColorStop(1, '#030712');
+        } else {
+            body.addColorStop(0, '#e0e7ff');
+            body.addColorStop(0.42, '#6366f1');
+            body.addColorStop(0.78, '#3730a3');
+            body.addColorStop(1, '#1e1b4b');
+        }
+        ctx.globalAlpha = isDark ? 0.92 : 0.42;
+        ctx.fillStyle = body;
+        ctx.fillRect(-pr, -pr, pr * 2, pr * 2);
+
+        // Subtle atmospheric bands
+        ctx.rotate(-0.32);
+        ctx.fillStyle = isDark ? 'rgba(94, 234, 212, 0.12)' : 'rgba(255, 255, 255, 0.16)';
+        ctx.fillRect(-pr * 1.2, -pr * 0.18, pr * 2.4, pr * 0.12);
+        ctx.fillRect(-pr * 1.2, pr * 0.16, pr * 2.4, pr * 0.08);
+        ctx.restore();
+
+        // Crisp rim highlight on lit edge
+        ctx.beginPath();
+        ctx.arc(0, 0, pr, Math.PI * 0.95, Math.PI * 1.82);
+        ctx.strokeStyle = isDark ? 'rgba(186, 230, 253, 0.65)' : 'rgba(99, 102, 241, 0.35)';
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+
+        // Front multi-band thin rings
+        ctx.save();
+        ctx.rotate(-0.32);
+        for (const [rx, ry, lw, alpha] of [
+            [2.05, 0.44, 1.4, isDark ? 0.56 : 0.32],
+            [1.76, 0.37, 2.4, isDark ? 0.38 : 0.22],
+            [1.52, 0.32, 1.0, isDark ? 0.62 : 0.36]
+        ]) {
+            ctx.beginPath();
+            ctx.ellipse(0, 0, pr * rx, pr * ry, 0, 0, Math.PI);
+            ctx.strokeStyle = isDark
+                ? `rgba(94, 234, 212, ${alpha})`
+                : `rgba(15, 118, 110, ${alpha})`;
+            ctx.lineWidth = lw;
+            ctx.stroke();
+        }
+        ctx.restore();
+
+        // Tiny glowing moon orbiting the outer dashed track
+        const mAng = this.time * 0.0005 + 1.2;
+        const mRot = -0.32;
+        const mxLocal = Math.cos(mAng) * (pr * 2.85);
+        const myLocal = Math.sin(mAng) * (pr * 0.86);
+        const mx = mxLocal * Math.cos(mRot) - myLocal * Math.sin(mRot);
+        const my = mxLocal * Math.sin(mRot) + myLocal * Math.cos(mRot);
+        ctx.beginPath();
+        ctx.arc(mx, my, 2.8, 0, Math.PI * 2);
+        ctx.fillStyle = isDark ? '#e0f2fe' : '#4f46e5';
         ctx.fill();
 
-        // Front ring half
-        ctx.rotate(-0.34);
-        ctx.globalAlpha = isDark ? 0.55 : 0.28;
-        ctx.beginPath();
-        ctx.ellipse(0, 0, pr * 2.15, pr * 0.5, 0, 0, Math.PI);
-        ctx.strokeStyle = isDark ? 'rgba(165, 180, 252, 0.68)' : 'rgba(15, 118, 110, 0.45)';
-        ctx.lineWidth = pr * 0.14;
-        ctx.stroke();
         ctx.restore();
 
         // Orbiting satellite around the ringed planet
