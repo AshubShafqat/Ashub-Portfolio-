@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ashub Shafqat - Portfolio</title>
+    <title>Ashub Shafqat | AI Engineer &amp; Full Stack Software Developer</title>
+    <meta name="description" content="Portfolio of Ashub Shafqat, AI Engineer and Full Stack Software Developer and Software Engineering graduate (UAF). Agentic AI, RAG, Laravel, Python and full-stack web projects, experience, awards and certifications.">
     <link rel="icon" type="image/jpg" href="logoc.png">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
@@ -23,17 +24,18 @@
                     <li><a href="#skills" class="nav-link">Skills</a></li>
                     <li><a href="#projects" class="nav-link">Projects</a></li>
                     <li><a href="#experience" class="nav-link">Experience</a></li>
+                    <li><a href="#awards" class="nav-link">Awards</a></li>
                     <li><a href="#blog" class="nav-link">Blog</a></li>
                     <li><a href="#contact" class="nav-link">Contact</a></li>
                 </ul>
             </div>
 
             <div class="nav-actions">
-                <button id="theme-toggle" class="theme-toggle">
-                    <i class="fas fa-moon"></i>
+                <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle light/dark theme">
+                    <i class="fas fa-moon" aria-hidden="true"></i>
                 </button>
-                <button id="nav-toggle" class="nav-toggle">
-                    <i class="fas fa-bars"></i>
+                <button id="nav-toggle" class="nav-toggle" type="button" aria-label="Open menu" aria-controls="nav-menu" aria-expanded="false">
+                    <i class="fas fa-bars" aria-hidden="true"></i>
                 </button>
             </div>
         </nav>
@@ -56,17 +58,16 @@
                         <span id="typed-text" class="typed-text"></span>
                         <span class="cursor"></span>
                     </div>
+                    <p class="hero-headline">AI Engineer | Full Stack Software Developer</p>
                     <p class="hero-description">
-                        BS Software Engineering student with hands-on experience in front-end development and Laravel. 
+                        Software Engineering graduate (UAF) with 3+ years of full-stack experience and a focus on AI, agentic systems and intelligent automation.
                         Passionate about responsive design and creating seamless user experiences.
                     </p>
                     <div class="hero-buttons">
                         <a href="#projects" class="btn btn-primary">View Projects</a>
-                        <a href="Resume_AshubShafqat.pdf" download>
-                    <button class="btn btn-primary">
-                    <i class="fas fa-download"></i>
-                     Download Resume
-                     </button>
+                        <a href="Resume_AshubShafqat.pdf" class="btn btn-primary" download>
+                            <i class="fas fa-download" aria-hidden="true"></i>
+                            Download Resume
                         </a>
 
                     </div>
@@ -84,15 +85,37 @@
                     </div>
 
                     <!-- Floating elements -->
-                    <div class="floating-element floating-ai">IT</div>
-                    <div class="floating-element floating-rocket">🚀</div>
+                    <div class="floating-element floating-ai" aria-hidden="true">IT</div>
+                    <div class="floating-element floating-rocket" aria-hidden="true">🚀</div>
                 </div>
             </div>
 
 
             
-            <div class="scroll-indicator">
+            <div class="scroll-indicator" aria-hidden="true">
                 <i class="fas fa-chevron-down"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Now / Updated -->
+    <section id="now" class="now" aria-labelledby="now-title">
+        <div class="container">
+            <div class="now-header">
+                <h2 id="now-title" class="now-title"><span class="now-pulse" aria-hidden="true"></span>Now</h2>
+                <span class="now-updated">Updated December 2026</span>
+            </div>
+            <div class="now-grid">
+                <article class="now-card">
+                    <h3 class="now-role">AI Engineer</h3>
+                    <p class="now-org">Flacron Enterprises LLC, Tacoma, WA (Remote)</p>
+                    <p class="now-period"><i class="fas fa-calendar" aria-hidden="true"></i> Nov 2026 – Present</p>
+                </article>
+                <article class="now-card">
+                    <h3 class="now-role">AI Intern</h3>
+                    <p class="now-org">TechCentric Systems (Pvt.) Ltd, Sheikhupura (Chief Minister's IT Internship Program)</p>
+                    <p class="now-period"><i class="fas fa-calendar" aria-hidden="true"></i> Dec 2026 – Present</p>
+                </article>
             </div>
         </div>
     </section>
@@ -108,10 +131,11 @@
             <div class="about-content">
                 <div class="about-text">
                     <p class="about-description">
-                        I'm <strong>Ashub Shafqat</strong> — a <strong>Software Engineer</strong> specializing in with expertise in <strong>Laravel</strong> and modern UI frameworks.
+                        I'm <strong>Ashub Shafqat</strong> — an <strong>AI Engineer</strong> and <strong>Full Stack Software Developer</strong>, and a Software Engineering graduate of the University of Agriculture, Faisalabad (UAF), with expertise in <strong>Laravel</strong>, <strong>Python</strong> and modern UI frameworks.
 I specialize in developing clean, scalable, and user-friendly web applications. With hands-on experience in backend development using Laravel and frontend work with modern UI tools, I create solutions that are both functional and visually appealing.
 My passion lies in writing clean code, building responsive interfaces, and solving real-world problems through thoughtful design and efficient development practices. I enjoy working on projects that require both technical precision and creative thinking.
 Whether it’s building a custom admin panel, integrating APIs, or enhancing user experience, I strive to deliver high-quality results that make a lasting impact.
+I also design multi-agent AI pipelines that integrate OpenAI APIs, FAISS vector search and the Model Context Protocol (MCP), backed by solid software engineering, web development and cybersecurity fundamentals.
                     </p>  
                 </div>
                 
@@ -148,6 +172,16 @@ Whether it’s building a custom admin panel, integrating APIs, or enhancing use
     
     <div class="highlight-card">
         <div class="highlight-icon">
+            <i class="fas fa-robot"></i>
+        </div>
+        <h3 class="highlight-title">AI &amp; Agentic Systems</h3>
+        <p class="highlight-description">
+            Building LLM apps, RAG and multi-agent pipelines with LangChain, LangGraph, FAISS and MCP.
+        </p>
+    </div>
+
+    <div class="highlight-card">
+        <div class="highlight-icon">
             <i class="fas fa-database"></i>
         </div>
         <h3 class="highlight-title">Database Management</h3>
@@ -176,6 +210,9 @@ Whether it’s building a custom admin panel, integrating APIs, or enhancing use
                 <button class="filter-btn" data-filter="programming">Programming</button>
                 <button class="filter-btn" data-filter="frontend">Frontend</button>
                 <button class="filter-btn" data-filter="backend">Backend</button>
+                <button class="filter-btn" data-filter="machinelearning">Machine Learning</button>
+                <button class="filter-btn" data-filter="deeplearning">Deep Learning</button>
+                <button class="filter-btn" data-filter="generativeai">Generative AI</button>
                 <button class="filter-btn" data-filter="tools">Tools</button>
             </div>
             
@@ -239,20 +276,121 @@ Whether it’s building a custom admin panel, integrating APIs, or enhancing use
                 <div class="timeline-dot"></div>
                 <div class="timeline-content">
                     <div class="timeline-header">
-                        <h3 class="timeline-title">Laravel | Front-End Developer | Computer Operator</h3>
+                        <h3 class="timeline-title">AI Engineer</h3>
+                        <div class="timeline-company">
+                            <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+                            Flacron Enterprises LLC, Tacoma, WA (Remote)
+                        </div>
+                        <div class="timeline-period">
+                            <i class="fas fa-calendar" aria-hidden="true"></i>
+                            Nov 2026 – Present
+                        </div>
+                    </div>
+                    <p class="timeline-description">
+                        Design and develop AI-powered solutions in the Engineering/Development team, build backend services and REST APIs in Python and integrate AI components into production applications.
+                    </p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-header">
+                        <h3 class="timeline-title">AI Intern</h3>
+                        <div class="timeline-company">
+                            <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+                            Chief Minister's IT Internship Program, TechCentric Systems (Pvt.) Ltd, Sheikhupura (Onsite)
+                        </div>
+                        <div class="timeline-period">
+                            <i class="fas fa-calendar" aria-hidden="true"></i>
+                            Dec 2026 – Present
+                        </div>
+                    </div>
+                    <p class="timeline-description">
+                        Assist in developing and implementing AI-based solutions, working with data, machine learning models, AI tools, and automation.
+                    </p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-header">
+                        <h3 class="timeline-title">AI/ML Trainee</h3>
+                        <div class="timeline-company">
+                            <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+                            NETSOL Technologies, Lahore, Pakistan
+                        </div>
+                        <div class="timeline-period">
+                            <i class="fas fa-calendar" aria-hidden="true"></i>
+                            Sep 2026 – Nov 2026
+                        </div>
+                    </div>
+                    <p class="timeline-description">
+                        Completed practical AI/ML training in applied model development, experimentation, and real world problem solving.
+                    </p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-header">
+                        <h3 class="timeline-title">Cybersecurity Intern</h3>
+                        <div class="timeline-company">
+                            <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+                            NETSOL Technologies, Lahore, Pakistan
+                        </div>
+                        <div class="timeline-period">
+                            <i class="fas fa-calendar" aria-hidden="true"></i>
+                            Jul 2026 – Aug 2026
+                        </div>
+                    </div>
+                    <p class="timeline-description">
+                        Worked on CIA Triad, AAA framework, risk management, DLP, SIEM (Wazuh), Windows security controls, and penetration testing.
+                    </p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-header">
+                        <h3 class="timeline-title">Laravel / Web Developer</h3>
                         <div class="timeline-company">
                             <i class="fas fa-map-marker-alt"></i>
-                            Algorydhrm Developers, Sheikhupura
+                            Algorydhem, Sheikhupura, Pakistan
                         </div>
                         <div class="timeline-period">
                             <i class="fas fa-calendar"></i>
-                            June 2023 – Present
+                            Jun 2023 – Jun 2025
                         </div>
                     </div>
                     <p class="timeline-description">
                         • Built and maintained responsive websites using HTML, CSS, JS, PHP and Laravel.<br>
                         • Integrated API data into dynamic front-end pages.<br>
-                        • Designed reusable UI components.
+                        • Designed reusable UI components.<br>
+                        • Built and maintained full-stack Laravel applications; led sub-team workflows and mentored junior contributors.
+                    </p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-header">
+                        <h3 class="timeline-title">Python Workshop Instructor</h3>
+                        <div class="timeline-company">
+                            <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+                            iCodeGuru, Remote
+                        </div>
+                        <div class="timeline-period">
+                            <i class="fas fa-calendar" aria-hidden="true"></i>
+                            2024 – 2025
+                        </div>
+                    </div>
+                    <p class="timeline-description">
+                        Delivered Python workshops from fundamentals to applied software engineering; built a real-time inference app.
                     </p>
                 </div>
             </div>
@@ -282,7 +420,7 @@ Whether it’s building a custom admin panel, integrating APIs, or enhancing use
                 <div class="timeline-dot"></div>
                 <div class="timeline-content">
                     <div class="timeline-header">
-                        <h3 class="timeline-title">Software Engineering Student</h3>
+                        <h3 class="timeline-title">BS Software Engineering (Graduate)</h3>
                         <div class="timeline-company">
                             <i class="fas fa-map-marker-alt"></i>
                             University of Agriculture, Faisalabad
@@ -293,7 +431,7 @@ Whether it’s building a custom admin panel, integrating APIs, or enhancing use
                         </div>
                     </div>
                     <p class="timeline-description">
-                        Currently pursuing a Bachelor's degree in Software Engineering.
+                        Completed a Bachelor's degree in Software Engineering. CGPA: 3.30 / 4.00.
                     </p>
                 </div>
             </div>
@@ -316,12 +454,102 @@ Whether it’s building a custom admin panel, integrating APIs, or enhancing use
                     <p class="cert-issuer">Operating Tools</p>
                     <p class="cert-year">2023</p>
                 </div>
+                <div class="cert-card">
+                    <h4 class="cert-title">HEC Generative AI Cohort 2</h4>
+                    <p class="cert-issuer">Higher Education Commission (HEC)</p>
+                    <p class="cert-year">2026</p>
+                </div>
+                <div class="cert-card">
+                    <h4 class="cert-title">Latest Trends &amp; Technology in AI</h4>
+                    <p class="cert-issuer">iCodeGuru at UET Lahore</p>
+                    <p class="cert-year">2025</p>
+                </div>
+                <div class="cert-card">
+                    <h4 class="cert-title">WordPress Development</h4>
+                    <p class="cert-issuer">University of Agriculture, Faisalabad (UAF)</p>
+                    <p class="cert-year">2025</p>
+                </div>
+                <div class="cert-card">
+                    <h4 class="cert-title">Custom Website Development</h4>
+                    <p class="cert-issuer">Algorydhem</p>
+                    <p class="cert-year">2025</p>
+                </div>
             </div>
         </div>
     </div>
 </section>
 
 
+
+<!-- Awards Section -->
+<section id="awards" class="awards section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Awards &amp; Achievements</h2>
+            <div class="section-divider"></div>
+            <p class="section-description">Hackathons, competitions and recognitions</p>
+        </div>
+        <div class="awards-grid">
+                <article class="award-card">
+                    <div class="award-icon" aria-hidden="true"><i class="fas fa-trophy"></i></div>
+                    <div class="award-body">
+                        <h3 class="award-title">3rd Place, HackNation MIT Global</h3>
+                        <p class="award-year">2026</p>
+                        <p class="award-desc">Built a Universal Web AI Agent in a Mozilla-sponsored international hackathon.</p>
+                        <a class="award-link" href="https://github.com/AshubShafqat/MIT_HACKATHON" target="_blank" rel="noopener noreferrer">View project <i class="fas fa-external-link-alt" aria-hidden="true"></i></a>
+                    </div>
+                </article>
+                <article class="award-card">
+                    <div class="award-icon" aria-hidden="true"><i class="fas fa-award"></i></div>
+                    <div class="award-body">
+                        <h3 class="award-title">Top 4 Nationally – HEC Generative AI Hackathon</h3>
+                        <p class="award-year">2026</p>
+                        <p class="award-desc">Developed SmartNaggar AI for the HEC of Pakistan.</p>
+                    </div>
+                </article>
+                <article class="award-card">
+                    <div class="award-icon" aria-hidden="true"><i class="fas fa-chalkboard-teacher"></i></div>
+                    <div class="award-body">
+                        <h3 class="award-title">Mentor/Judge Certificate – Pak Angels Generative &amp; Agentic AI Training, Cohort 11</h3>
+                        <p class="award-year">2026</p>
+                        <p class="award-desc">Certificate ID PAGAI-NS-0041.</p>
+                    </div>
+                </article>
+                <article class="award-card">
+                    <div class="award-icon" aria-hidden="true"><i class="fas fa-puzzle-piece"></i></div>
+                    <div class="award-body">
+                        <h3 class="award-title">10/10 Score – Harvard CS50 Puzzle Day</h3>
+                        <p class="award-year">2026</p>
+                        <p class="award-desc">Perfect score across all 10 puzzles.</p>
+                    </div>
+                </article>
+                <article class="award-card">
+                    <div class="award-icon" aria-hidden="true"><i class="fas fa-medal"></i></div>
+                    <div class="award-body">
+                        <h3 class="award-title">Bronze Brick Award – Harvard Calico</h3>
+                        <p class="award-year">2025</p>
+                        <p class="award-desc">International computing competition at Harvard University.</p>
+                    </div>
+                </article>
+                <article class="award-card">
+                    <div class="award-icon" aria-hidden="true"><i class="fas fa-globe"></i></div>
+                    <div class="award-body">
+                        <h3 class="award-title">International Competitor – MIT M(IT)<sup>2</sup></h3>
+                        <p class="award-year">2026</p>
+                        <p class="award-desc">MIT international informatics and competitive programming tournament.</p>
+                    </div>
+                </article>
+                <article class="award-card">
+                    <div class="award-icon" aria-hidden="true"><i class="fas fa-microchip"></i></div>
+                    <div class="award-body">
+                        <h3 class="award-title">Participant – IBM Watsonx Hackathon</h3>
+                        <p class="award-year">2026</p>
+                        <p class="award-desc">Built a multi-agent AI system on IBM's enterprise platform.</p>
+                    </div>
+                </article>
+        </div>
+    </div>
+</section>
 
  <!-- Blog Section -->
 <section id="blog" class="blog section">
@@ -469,7 +697,7 @@ Whether it’s building a custom admin panel, integrating APIs, or enhancing use
                             </div>
                         </a>
                         
-                        <a href="https://www.linkedin.com/in/ashab-shafqat/" target="_blank" class="contact-method">
+                        <a href="https://www.linkedin.com/in/ashub-shafqat/" target="_blank" rel="noopener noreferrer" class="contact-method">
                             <div class="contact-icon contact-icon-linkedin">
                                 <i class="fab fa-linkedin"></i>
                             </div>
@@ -518,6 +746,9 @@ Whether it’s building a custom admin panel, integrating APIs, or enhancing use
                                       placeholder="Tell me about your project or how I can help..." required></textarea>
                         </div>
                         
+                        <p class="form-note">Sending opens your email app with your message prefilled; nothing is sent from this page.</p>
+                        <p id="form-status" class="form-status" role="status" aria-live="polite" hidden></p>
+
                         <button type="submit" class="btn btn-primary btn-full">
                             <i class="fas fa-paper-plane"></i>
                             Send Message
@@ -538,7 +769,7 @@ Whether it’s building a custom admin panel, integrating APIs, or enhancing use
                 </div>
                 
                 <div class="footer-copyright">
-                    © 2025 All rights reserved.
+                    © 2026 All rights reserved.
                 </div>
             </div>
         </div>
