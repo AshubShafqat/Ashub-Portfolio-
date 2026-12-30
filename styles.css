@@ -2920,47 +2920,31 @@ body::before {
     }
 }
 
-/* Mobile-only: right-aligned hero bio with subtle orbital accent bar */
+/* Mobile-only: left-aligned hero bio with subtle accent bar */
 @media (max-width: 768px) {
     .hero-description {
-        text-align: right;
+        text-align: left;
         max-width: 100%;
-        padding: 0.85rem 1rem 0.85rem 0.9rem;
-        border-right: 3px solid #2dd4bf;
-        border-radius: 0.65rem 0.25rem 0.25rem 0.65rem;
+        padding: 0.85rem 0.9rem 0.85rem 1rem;
+        border-left: 3px solid #2dd4bf;
+        border-radius: 0.25rem 0.65rem 0.65rem 0.25rem;
         background: rgba(15, 23, 42, 0.42);
         box-shadow: 0 8px 24px rgba(15, 118, 110, 0.14);
         backdrop-filter: blur(6px);
     }
 
     [data-theme="light"] .hero-description {
-        border-right-color: #0f766e;
+        border-left-color: #0f766e;
         background: rgba(255, 255, 255, 0.68);
         box-shadow: 0 8px 24px rgba(79, 70, 229, 0.08);
     }
 
-    /* Subtle circular orbital frame accent behind profile ring on mobile */
-    .profile-container::before {
-        content: "";
-        position: absolute;
-        inset: -1.15rem;
-        border-radius: 50%;
-        border: 1px dashed rgba(94, 234, 212, 0.42);
-        animation: orbitSpin 28s linear infinite;
-        pointer-events: none;
+    /* Smaller icons on mobile hero buttons */
+    .hero-buttons .btn i {
+        font-size: 0.72rem;
     }
 
-    [data-theme="light"] .profile-container::before {
-        border-color: rgba(79, 70, 229, 0.34);
-    }
-
-    @keyframes orbitSpin {
-        to { transform: rotate(360deg); }
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .profile-container::before {
-        animation: none !important;
+    .hero-buttons .btn {
+        gap: 0.35rem;
     }
 }
